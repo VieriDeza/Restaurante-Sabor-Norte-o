@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Restaurante Sabor Norteño</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="cabecera-in">
+            <span class="logo">Sabor Norteño</span>
+            <p>Cocina trujillana · Trujillo, La Libertad</p>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <!-- ===== REGISTRAR PEDIDO ===== -->
+        <section class="panel" id="panelRegistro">
+            <h2>Registrar pedido</h2>
+
+            <div class="paso">
+                <h3><span class="num">1</span> Nombre del cliente</h3>
+                <input type="text" id="cliente" placeholder="Ej: Daniel" autocomplete="off">
+            </div>
+
+            <div class="paso">
+                <h3><span class="num">2</span> ¿Dónde va a comer?</h3>
+                <div class="botones" id="botonesServicio">
+                    <button type="button" class="btn-opcion" data-servicio="En local">🍽️ En el restaurante</button>
+                    <button type="button" class="btn-opcion" data-servicio="Para llevar">🛵 Delivery / Para llevar</button>
+                </div>
+            </div>
+
+            <div class="paso" id="pasoMesa" hidden>
+                <h3><span class="num">3</span> Elegir mesa</h3>
+                <div class="botones" id="botonesMesa"></div>
+            </div>
+
+            <div class="paso">
+                <h3><span class="num" id="numPlatos">3</span> Elegir los platos</h3>
+                <div id="listaPlatos"></div>
+            </div>
+
+            <div class="paso">
+                <h3><span class="num" id="numDescuento">4</span> Descuentos <small>(opcional)</small></h3>
+                <div class="botones" id="botonesDescuento"></div>
+                <div id="cumpleOpciones" class="cumple-opciones" hidden></div>
+            </div>
+
+            <div class="resumen">
+                <div class="fila"><span>Subtotal</span><strong id="resSubtotal">S/ 0.00</strong></div>
+                <div class="fila desc" id="filaDesc" hidden><span>Descuento</span><strong id="resDesc">− S/ 0.00</strong></div>
+                <div class="fila total"><span>Total</span><strong id="resTotal">S/ 0.00</strong></div>
+            </div>
+
+            <p class="mensaje" id="mensaje"></p>
+            <button type="button" class="btn-principal" id="btnRegistrar">Registrar pedido</button>
+        </section>
+
+        <!-- ===== PEDIDOS Y NOTIFICACIONES ===== -->
+        <section class="panel" id="panelPedidos">
+            <h2>Pedidos</h2>
+            <div id="listaPedidos"><p class="vacio">No hay pedidos registrados</p></div>
+
+            <h2 class="sub">Notificaciones (Cocina / Caja)</h2>
+            <div id="registro" class="registro"></div>
+        </section>
+
+        <!-- ===== CUENTA Y COBRO (aparece al marcar un pedido como listo) ===== -->
+        <section class="panel panel-ancho" id="panelCobro" hidden></section>
+    </main>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <!-- Modelo -->
+    <script src="js/modelo/Plato.js"></script>
+    <script src="js/modelo/Pedido.js"></script>
+    <!-- Patrón 1: Factory Method -->
+    <script src="js/factory/CreadorPlato.js"></script>
+    <!-- Patrón 2: Strategy -->
+    <script src="js/strategy/Descuento.js"></script>
+    <!-- Patrón 3: Builder -->
+    <script src="js/builder/PedidoBuilder.js"></script>
+    <!-- Patrón 4: Observer -->
+    <script src="js/observer/GestorPedidos.js"></script>
+    <!-- Interfaz -->
+    <script src="js/app.js"></script>
+</body>
+</html>
